@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Civic Network NPC — Цифровая архитектура, юридическая модель ЮАР, открытый код и международное финансирование</title>
+  <meta name="description" content="Технический документ №2: цифровая архитектура, юридическая модель ЮАР, открытый исходный код и международное финансирование платформы Earth Civic Network." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11182d;
+      --card: #151e37;
+      --card-2: #1a2442;
+      --text: #e8edf7;
+      --muted: #a9b4cc;
+      --line: rgba(255,255,255,.12);
+      --accent: #5eead4;
+      --accent-2: #60a5fa;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --ok: #34d399;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,.16), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(94,234,212,.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,16,32,.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101f;
+      font-weight: 900;
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--muted);
+      max-width: 900px;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .stat-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 42px 0;
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3.4vw, 38px);
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin: 0 0 10px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card.soft {
+      background: var(--card-2);
+    }
+
+    .card p:last-child,
+    .card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      margin-bottom: 10px;
+    }
+
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,.35); }
+    .badge.warn { color: var(--warn); border-color: rgba(251,191,36,.35); }
+    .badge.danger { color: var(--danger); border-color: rgba(251,113,133,.35); }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(94,234,212,.07);
+      padding: 16px 18px;
+      border-radius: 12px;
+      color: var(--text);
+      margin: 16px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: rgba(251,191,36,.07);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: rgba(251,113,133,.07);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: rgba(255,255,255,.03);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    ul.clean {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    ul.clean li { margin: 6px 0; }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .check::before {
+      content: "✓";
+      color: var(--ok);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .repo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .footer {
+      padding: 36px 0 60px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+    }
+
+    .footer strong { color: var(--text); }
+
+    .small { font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 16px;
+        right: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        background: #0f162b;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a { padding: 10px 12px; }
+
+      .menu-btn { display: inline-flex; }
+    }
+
+    @media print {
+      header, .hero-actions, .menu-btn { display: none; }
+      body { background: #fff; color: #000; }
+      .card, .panel, .table-wrap { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Earth Civic Network">
+      <span class="brand-mark">EC</span>
+      <span>
+        Earth Civic Network
+        <small>Technical Document №2 · Draft</small>
+      </span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="#legal">Юридическая модель</a>
+      <a href="#economics">Экономика</a>
+      <a href="#opensource">Open Source</a>
+      <a href="#architecture">Архитектура</a>
+      <a href="#crowdfunding">Краудфандинг</a>
+      <a href="#popia">POPIA</a>
+      <a href="#roadmap">План</a>
+      <a href="#checklist">Чек-лист</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Цифровая архитектура · ЮАР · открытый код · международное финансирование</div>
+      <h1>Earth Civic Network NPC</h1>
+      <p class="lead">
+        Проект открытой международной цифровой инфраструктуры, где ИИ-агенты помогают гражданам,
+        сообществам и независимым предприятиям учиться, координироваться, вести проекты и развивать
+        кооперативную экономику. Коммерческие предприятия участников остаются самостоятельными,
+        но направляют согласованную долю прибыли на содержание общей платформы.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#legal">Начать с юридической модели</a>
+        <a class="btn btn-ghost" href="#checklist">Проверить готовность к сбору средств</a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="panel">
+          <span class="badge warn">Рабочий документ · не юридическая консультация</span>
+          <h3>Ключевая идея</h3>
+          <p>
+            Платформа не забирает себе предприятия участников и не управляет их собственностью.
+            Она создаёт инфраструктуру, знания, технологии и международные связи, которыми
+            предприятия пользуются на договорных условиях.
+          </p>
+          <div class="callout">
+            Юридически разделяются три вещи: некоммерческая организация — владелец общественной
+            инфраструктуры; самостоятельные коммерческие предприятия участников; прозрачный механизм
+            договорных отчислений на общую инфраструктуру.
+          </div>
+        </div>
+
+        <div class="panel stat">
+          <div class="stat-item">
+            <strong>5%</strong>
+            <span>проектная рекомендация от чистой распределяемой прибыли предприятий</span>
+          </div>
+          <div class="stat-item">
+            <strong>AGPLv3</strong>
+            <span>основная лицензия для сетевого программного обеспечения</span>
+          </div>
+          <div class="stat-item">
+            <strong>NPC + NPO + PBO</strong>
+            <span>разные юридические и налоговые статусы: проверять отдельно</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть I</div>
+          <h2>Юридическая модель в Южной Африке</h2>
+        </div>
+        <p class="section-note">
+          Предлагается две независимые структуры: общественная некоммерческая организация и
+          самостоятельные коммерческие предприятия участников.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge ok">Структура A</span>
+          <h3>Earth Civic Network NPC</h3>
+          <p><strong>Форма:</strong> Non-Profit Company (NPC), регистрация через CIPC.</p>
+          <ul class="clean">
+            <li>владение и развитие общественной цифровой платформы;</li>
+            <li>разработка открытого программного обеспечения;</li>
+            <li>бесплатное образование и поддержка сообществ;</li>
+            <li>координация общественных инициатив;</li>
+            <li>привлечение пожертвований и грантов;</li>
+            <li>финансирование расширения инфраструктуры.</li>
+          </ul>
+          <div class="callout">
+            Для NPC необходимо не менее трёх учредителей и трёх директоров. Доходы и имущество
+            не распределяются между учредителями, директорами и членами как прибыль.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Структура B</span>
+          <h3>Коммерческие предприятия участников</h3>
+          <p>Каждый проект создаётся отдельно, например:</p>
+          <ul class="clean">
+            <li>Earth Construction (Pty) Ltd;</li>
+            <li>Earth Agriculture (Pty) Ltd;</li>
+            <li>Earth Education (Pty) Ltd;</li>
+            <li>Earth Technology (Pty) Ltd;</li>
+            <li>Earth Trade (Pty) Ltd.</li>
+          </ul>
+          <p class="small">
+            Названия условные. Каждое предприятие самостоятельно регистрируется, ведёт бухгалтерию,
+            платит налоги, отвечает по обязательствам и распределяет прибыль между собственниками.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Последовательность регистрации</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Шаг</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Подготовить название и учредительные документы</td></tr>
+              <tr><td>2</td><td>Разработать индивидуальный MOI</td></tr>
+              <tr><td>3</td><td>Назначить минимум трёх первоначальных директоров</td></tr>
+              <tr><td>4</td><td>Зарегистрировать NPC через CIPC</td></tr>
+              <tr><td>5</td><td>Открыть банковский счёт</td></tr>
+              <tr><td>6</td><td>Подать документы на регистрацию NPO</td></tr>
+              <tr><td>7</td><td>Подать заявление в SARS на статус PBO, если организация отвечает требованиям</td></tr>
+              <tr><td>8</td><td>Отдельно рассмотреть право выдавать налоговые квитанции Section 18A</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Важно:</strong> NPC — юридическая форма компании. NPO — регистрационный статус
+          некоммерческой организации. PBO — налоговый статус, который предоставляет SARS после
+          отдельного рассмотрения. Регистрация NPC или NPO не даёт автоматического освобождения
+          от налога. Section 18A также требует отдельного одобрения.
+        </div>
+
+        <p class="small">
+          Официальные ресурсы:
+          <a href="https://www.cipc.co.za/" target="_blank" rel="noopener">CIPC</a>,
+          <a href="https://www.dsd.gov.za/" target="_blank" rel="noopener">Department of Social Development</a>,
+          <a href="https://www.sars.gov.za/" target="_blank" rel="noopener">SARS — Public Benefit Organisations</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="economics">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть II</div>
+          <h2>Экономический механизм общего финансирования</h2>
+        </div>
+        <p class="section-note">
+          Базовая проектная рекомендация: 5% годовой чистой распределяемой прибыли каждого
+          коммерческого предприятия направляется на развитие общей инфраструктуры.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Расчёт доли</h3>
+          <ul class="clean">
+            <li>предприятие получает выручку;</li>
+            <li>оплачивает расходы;</li>
+            <li>учитывает обязательные налоги;</li>
+            <li>покрывает подтверждённые предыдущие убытки;</li>
+            <li>формирует обязательные резервы;</li>
+            <li>определяет чистую распределяемую прибыль;</li>
+            <li>рассчитывает 5% и перечисляет общественной организации по договору.</li>
+          </ul>
+          <div class="callout warn">
+            Это первоначальная проектная рекомендация, а не утверждённое юридическое обязательство.
+            Классификацию платежа должен определить бухгалтер: договорный взнос за услуги и
+            инфраструктуру, членский взнос, пожертвование или иная форма. От этого зависят VAT и
+            налогообложение NPC.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Иллюстративный расчёт</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Показатель</th><th>Сумма</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Годовая выручка</td><td>R2 000 000</td></tr>
+                <tr><td>Расходы</td><td>R1 300 000</td></tr>
+                <tr><td>Прибыль до налогообложения</td><td>R700 000</td></tr>
+                <tr><td>Налог и обязательные корректировки</td><td>R180 000</td></tr>
+                <tr><td>Резерв</td><td>R120 000</td></tr>
+                <tr><td>Распределяемая прибыль</td><td>R400 000</td></tr>
+                <tr><td>Доля платформы — 5%</td><td>R20 000</td></tr>
+                <tr><td>Остаётся участникам</td><td>R380 000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Иллюстративный расчёт, не налоговая модель.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Предлагаемый пункт договора</h3>
+        <p>
+          Коммерческие предприятия, добровольно присоединившиеся к международной сети, сохраняют
+          самостоятельную юридическую, финансовую и хозяйственную деятельность. Предприятие
+          самостоятельно распоряжается собственностью, заключает договоры, несёт ответственность
+          по обязательствам и принимает хозяйственные решения.
+        </p>
+        <p>
+          В целях поддержания общей инфраструктуры предприятие принимает договорное обязательство
+          перечислять 5% годовой чистой распределяемой прибыли в пользу организации, развивающей
+          международную платформу. Расчёт производится после уплаты применимых налогов, покрытия
+          подтверждённых убытков предыдущих периодов и формирования согласованных резервов.
+        </p>
+        <p>
+          При отсутствии распределяемой прибыли обязательство по перечислению процента за
+          соответствующий период не возникает. Доля участия не предоставляет общественной
+          организации права собственности на коммерческое предприятие.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Бюджетный норматив для средств на развитие платформы</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Направление</th><th>Доля</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Техническая инфраструктура и серверы</td><td>25%</td></tr>
+              <tr><td>Разработка и улучшение ИИ</td><td>20%</td></tr>
+              <tr><td>Образование участников</td><td>20%</td></tr>
+              <tr><td>Международное расширение</td><td>15%</td></tr>
+              <tr><td>Информационная безопасность и аудит</td><td>10%</td></tr>
+              <tr><td>Резерв развития</td><td>10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Распределение ежегодно утверждается советом и публикуется. Проценты могут изменяться по установленной процедуре.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="opensource">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть III</div>
+          <h2>Открытый исходный код</h2>
+        </div>
+        <p class="section-note">
+          Основное программное обеспечение — GNU AGPLv3. Отдельные библиотеки и инструменты
+          интеграции — Apache 2.0, если это оправдано совместимостью и назначением компонента.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge ok">AGPLv3</span>
+          <h3>Основное ПО</h3>
+          <ul class="clean">
+            <li>свободно использовать, копировать и изменять;</li>
+            <li>создавать собственные версии;</li>
+            <li>использовать в коммерческой деятельности;</li>
+            <li>при сетевом предоставлении изменённого ПО пользователи должны получить исходный код изменений.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">Apache 2.0</span>
+          <h3>Отдельные библиотеки</h3>
+          <p>
+            Применяется для инструментов интеграции и компонентов, где это оправдано совместимостью.
+            Необходимо отдельно проверять лицензии сторонних библиотек, ИИ-моделей, шрифтов,
+            изображений и обучающих данных.
+          </p>
+          <div class="callout warn">
+            Открытый исходный код не означает, что персональные данные участников должны быть открыты.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Репозитории</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Репозиторий</th><th>Содержание</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="repo">earth-platform-core</td><td>Основная система</td></tr>
+              <tr><td class="repo">earth-ai-agents</td><td>ИИ-агенты</td></tr>
+              <tr><td class="repo">earth-education</td><td>Образовательная система</td></tr>
+              <tr><td class="repo">earth-accounting</td><td>Бухгалтерия</td></tr>
+              <tr><td class="repo">earth-governance</td><td>Голосования и управление</td></tr>
+              <tr><td class="repo">earth-security</td><td>Защита и аудит</td></tr>
+              <tr><td class="repo">earth-documentation</td><td>Документация</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div>
+            <h3>Хранение</h3>
+            <ul class="clean">
+              <li>GitHub — основной публичный репозиторий;</li>
+              <li>GitLab — резервный репозиторий и инструменты разработки.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Правила разработки</h3>
+            <ul class="clean">
+              <li>все изменения проходят проверку;</li>
+              <li>важные изменения имеют независимого рецензента;</li>
+              <li>история изменений сохраняется;</li>
+              <li>у каждого компонента есть ответственный сопровождающий;</li>
+              <li>уязвимости сообщаются через закрытый канал безопасности;</li>
+              <li>после устранения критических проблем публикуется отчёт.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          Основной код не может быть передан под закрытую лицензию единоличным решением директора.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть IV</div>
+          <h2>Цифровая архитектура</h2>
+        </div>
+        <p class="section-note">
+          Для MVP не следует сразу строить чрезмерно сложную инфраструктуру. Достаточно нескольких
+          сервисов, PostgreSQL и Docker.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Основные технические модули</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Модуль</th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Identity</td><td>Регистрация, авторизация, роли</td></tr>
+              <tr><td>Organization</td><td>Организации, участники, подразделения</td></tr>
+              <tr><td>Projects</td><td>Создание и управление проектами</td></tr>
+              <tr><td>Tasks</td><td>Распределение и контроль задач</td></tr>
+              <tr><td>AI Orchestrator</td><td>Управление специализированными ИИ</td></tr>
+              <tr><td>Education</td><td>Обучение и проверка знаний</td></tr>
+              <tr><td>Accounting</td><td>Бухгалтерский учёт</td></tr>
+              <tr><td>Treasury</td><td>Учёт денежных потоков</td></tr>
+              <tr><td>Governance</td><td>Голосования и выборы</td></tr>
+              <tr><td>Oversight</td><td>Контроль ИИ</td></tr>
+              <tr><td>Audit Log</td><td>Неизменяемая история действий</td></tr>
+              <tr><td>Crowdfunding</td><td>Учёт кампаний и пожертвований</td></tr>
+              <tr><td>Analytics</td><td>Анализ эффективности</td></tr>
+              <tr><td>Translation</td><td>Многоязычность</td></tr>
+              <tr><td>Security</td><td>Контроль доступа и защита данных</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <h3>Предварительный технологический стек</h3>
+          <ul class="clean">
+            <li>Frontend: Next.js / React;</li>
+            <li>Backend: Python / FastAPI;</li>
+            <li>Database: PostgreSQL;</li>
+            <li>Фоновые задачи: Redis и Celery;</li>
+            <li>ИИ-оркестрация: модульная система с заменяемыми моделями;</li>
+            <li>Хранение документов: S3-совместимое хранилище;</li>
+            <li>Контроль версий: Git;</li>
+            <li>Контейнеризация: Docker;</li>
+            <li>Развёртывание: Kubernetes на более позднем этапе;</li>
+            <li>Мониторинг: Prometheus и Grafana.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Архитектура ИИ-агентов</h3>
+          <p>Каждый агент получает:</p>
+          <ul class="clean">
+            <li>уникальный идентификатор;</li>
+            <li>описание полномочий;</li>
+            <li>доступные инструменты;</li>
+            <li>ограничения;</li>
+            <li>журнал действий;</li>
+            <li>лимиты расходов;</li>
+            <li>перечень разрешённых данных.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Примеры полномочий ИИ-агентов</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ИИ-агент</th><th>Разрешено</th><th>Запрещено без подтверждения</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Бухгалтер</td><td>Готовить проводки и отчёты</td><td>Проводить банковские переводы</td></tr>
+              <tr><td>Координатор</td><td>Назначать обычные задачи</td><td>Менять руководителей</td></tr>
+              <tr><td>Преподаватель</td><td>Обучать и тестировать</td><td>Присваивать юридические полномочия</td></tr>
+              <tr><td>Экономист</td><td>Рассчитывать рентабельность</td><td>Распределять общую прибыль</td></tr>
+              <tr><td>Аналитик</td><td>Оценивать показатели</td><td>Изменять методику контроля единолично</td></tr>
+              <tr><td>Главный ИИ</td><td>Координировать агентов</td><td>Менять Конституцию</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          Для каждого действия создаётся запись: кто инициировал; какой ИИ подготовил предложение;
+          какие данные использовались; что предлагается сделать; сколько это стоит; кто должен
+          утвердить; кто утвердил; когда исполнено; какой получен результат. Для финансовых операций
+          свыше установленного лимита требуется подтверждение двух независимых уполномоченных людей.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crowdfunding">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть V</div>
+          <h2>Краудфандинг и международное финансирование</h2>
+        </div>
+        <p class="section-note">
+          Не зависеть от одной площадки. Разделить кампании по назначению: пожертвования на
+          платформу, международные пожертвования, отдельные продукты с предзаказом или вознаграждением.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge ok">Площадка 1</span>
+          <h3>BackaBuddy</h3>
+          <p>Подходит для сбора пожертвований на общественные цели.</p>
+          <ul class="clean">
+            <li>денежные пожертвования;</li>
+            <li>профиль организации;</li>
+            <li>проверка организаций и кампаний;</li>
+            <li>комиссии платёжных систем.</li>
+          </ul>
+          <div class="callout warn">
+            Не принимает кампании для политических партий, политической повестки и кампании с
+            вознаграждениями. Кампанию нужно представить как общественно полезный проект цифрового
+            образования, сотрудничества и открытых технологий. Соответствие правилам согласовать заранее.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Площадка 2</span>
+          <h3>GivenGain</h3>
+          <p>Международная система пожертвований для некоммерческих организаций.</p>
+          <ul class="clean">
+            <li>международные пожертвования;</li>
+            <li>разные валюты;</li>
+            <li>инструменты кампаний;</li>
+            <li>привлечение сторонников из разных стран.</li>
+          </ul>
+          <p class="small">Проверить требования к регистрации организации и доступность выплат для выбранного юридического лица.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge warn">Площадка 3</span>
+          <h3>Thundafund</h3>
+          <p>Для отдельных коммерческих технологических продуктов, образовательных инструментов и проектов с предзаказом или вознаграждением.</p>
+          <ul class="clean">
+            <li>вознаграждения;</li>
+            <li>предзаказы;</li>
+            <li>условия и комиссии подтвердить у оператора до запуска.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Кампания №1 — создание платформы</h3>
+        <p><strong>Название:</strong> Build the Earth Civic Network — Open AI for Global Cooperation.</p>
+        <p>
+          <strong>Цель:</strong> создание открытой международной цифровой инфраструктуры, позволяющей
+          людям учиться, создавать совместные проекты и развивать кооперативную экономику при поддержке ИИ.
+        </p>
+        <div class="callout warn">
+          Первоначальный целевой бюджет устанавливается после получения трёх коммерческих предложений
+          от разработчиков. Нельзя указывать произвольную сумму только ради привлекательности кампании.
+        </div>
+
+        <h3>Предварительный бюджет первой кампании</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Направление</th><th>Бюджет</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>MVP платформы</td><td>R150 000</td></tr>
+              <tr><td>ИИ-инфраструктура</td><td>R60 000</td></tr>
+              <tr><td>Дизайн и пользовательский интерфейс</td><td>R30 000</td></tr>
+              <tr><td>Юридическая подготовка</td><td>R35 000</td></tr>
+              <tr><td>Информационная безопасность</td><td>R25 000</td></tr>
+              <tr><td>Образовательные материалы</td><td>R25 000</td></tr>
+              <tr><td>Серверы и обслуживание</td><td>R15 000</td></tr>
+              <tr><td>Резерв</td><td>R20 000</td></tr>
+              <tr><th>Всего</th><th>R360 000</th></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Предварительная модель для планирования, а не подтверждённая смета подрядчиков.</p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Что должно быть в каждой кампании</h3>
+        <ul class="clean">
+          <li>название;</li>
+          <li>общественная цель;</li>
+          <li>описание проблемы;</li>
+          <li>решение;</li>
+          <li>демонстрация прототипа;</li>
+          <li>технический план;</li>
+          <li>смета;</li>
+          <li>сроки;</li>
+          <li>информация о юридическом получателе средств;</li>
+          <li>правила использования пожертвований;</li>
+          <li>порядок публикации отчётов;</li>
+          <li>условия возврата или изменения проекта, если применимы.</li>
+        </ul>
+      </div>
+
+      <div class="callout danger" style="margin-top:18px">
+        <strong>Юридические ограничения краудфандинга.</strong> На первом этапе рекомендуется
+        использовать только пожертвования и отдельно предзаказы конкретных продуктов. Не следует
+        сразу предлагать инвесторам акции общей международной организации, гарантированную доходность,
+        проценты за предоставление средств, долю в общей прибыли платформы или инвестиционные токены.
+        В ЮАР публичное предложение ценных бумаг и деятельность по предоставлению финансовых услуг
+        могут подпадать под Companies Act, FAIS и другие нормы. Инвестиционную модель необходимо
+        проектировать с профильным юристом до публикации предложения.
+      </div>
+    </div>
+  </section>
+
+  <section id="popia">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть VI</div>
+          <h2>Защита данных и POPIA</h2>
+        </div>
+        <p class="section-note">
+          Платформа будет работать с персональными данными участников из разных стран.
+          В ЮАР основной закон — Protection of Personal Information Act (POPIA).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Необходимо предусмотреть</h3>
+        <div class="checklist">
+          <div class="check">Определение Responsible Party</div>
+          <div class="check">Договоры с операторами обработки данных</div>
+          <div class="check">Назначение Information Officer</div>
+          <div class="check">Управление согласием</div>
+          <div class="check">Право доступа и исправления информации</div>
+          <div class="check">Защиту данных</div>
+          <div class="check">Уведомление об инцидентах</div>
+          <div class="check">Контроль международной передачи данных</div>
+        </div>
+        <p class="small" style="margin-top:14px">
+          Информационный регулятор ЮАР отдельно указывает на необходимость мер безопасности,
+          договорного контроля операторов и уведомления о нарушениях безопасности.
+          <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">Information Regulator</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="funding">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть VII</div>
+          <h2>Пять источников устойчивого финансирования</h2>
+        </div>
+        <p class="section-note">
+          Платформа не должна зависеть только от пожертвований. Основная инфраструктура и базовое
+          образование остаются открытыми.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Источник</th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Краудфандинг</td><td>Первоначальный запуск</td></tr>
+              <tr><td>Гранты</td><td>Образование и общественные проекты</td></tr>
+              <tr><td>Пожертвования</td><td>Поддержка инфраструктуры</td></tr>
+              <tr><td>Отчисления предприятий</td><td>Долгосрочное содержание</td></tr>
+              <tr><td>Платные дополнительные услуги</td><td>Финансирование развития</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:18px">Дополнительные услуги</h3>
+        <ul class="clean">
+          <li>профессиональный аудит проектов;</li>
+          <li>корпоративное обучение;</li>
+          <li>техническое сопровождение;</li>
+          <li>индивидуальная разработка;</li>
+          <li>консалтинг;</li>
+          <li>специализированные аналитические инструменты.</li>
+        </ul>
+        <p class="small">
+          Все коммерческие поступления NPC должны учитываться отдельно и использоваться в соответствии
+          с её уставными целями и применимыми налоговыми правилами.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть VIII</div>
+          <h2>План реализации</h2>
+        </div>
+        <p class="section-note">
+          Сроки ориентировочные: юридическая регистрация, согласование с краудфандинговыми площадками
+          и техническая разработка могут занять больше времени.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Период</th><th>Работа</th><th>Результат</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Неделя 1</td><td>Подготовка MOI и юридической схемы</td><td>Документы для юриста</td></tr>
+              <tr><td>Неделя 2</td><td>Архитектура и технические спецификации</td><td>Проект системы</td></tr>
+              <tr><td>Неделя 3</td><td>Репозитории и дизайн интерфейса</td><td>Начало разработки</td></tr>
+              <tr><td>Неделя 4</td><td>Создание первого прототипа</td><td>Демонстрационная версия</td></tr>
+              <tr><td>Месяц 2</td><td>ИИ-агенты и система контроля</td><td>Рабочие основные функции</td></tr>
+              <tr><td>Месяц 3</td><td>Пилотирование</td><td>Первые участники и проекты</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Часть IX</div>
+          <h2>Что должно быть готово перед публичным сбором средств</h2>
+        </div>
+        <p class="section-note">
+          До выполнения этого списка не следует собирать деньги от имени ещё не зарегистрированной организации.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="checklist">
+          <div class="check">Зарегистрирована NPC</div>
+          <div class="check">Утверждён MOI</div>
+          <div class="check">Открыт банковский счёт</div>
+          <div class="check">Определён ответственный за финансы</div>
+          <div class="check">Проверена налоговая модель</div>
+          <div class="check">Подготовлена политика персональных данных</div>
+          <div class="check">Определены права на программное обеспечение</div>
+          <div class="check">Создан публичный репозиторий</div>
+          <div class="check">Подготовлена демонстрационная версия</div>
+          <div class="check">Подготовлена подробная смета</div>
+          <div class="check">Опубликован порядок расходования пожертвований</div>
+          <div class="check">Получено согласие площадки на размещение кампании</div>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:18px">
+        <strong>Юридическая оговорка.</strong> Материалы сайта носят проектный и информационный
+        характер и не являются юридической консультацией, налоговой консультацией или публичной
+        офертой. Окончательная схема должна быть проверена юристом и налоговым специалистом ЮАР
+        до регистрации, приёма средств и запуска краудфандинговых кампаний.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong>Earth Civic Network NPC</strong> — рабочий проект. Technical Document №2.</p>
+    <p class="small">
+      Открытый исходный код · AGPLv3 / Apache 2.0 · Южная Африка · международное финансирование ·
+      защита данных POPIA · договорные отчисления предприятий.
+    </p>
+    <p class="small">© <span id="year"></span> Earth Civic Network. Документ находится в разработке.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const sections = [...document.querySelectorAll('section[id]')];
+  const links = [...document.querySelectorAll('.nav-links a')];
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+
+  sections.forEach(section => observer.observe(section));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
